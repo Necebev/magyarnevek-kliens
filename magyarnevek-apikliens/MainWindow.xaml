@@ -12,20 +12,51 @@
             <ColumnDefinition Width="*"></ColumnDefinition>
             <ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
-        <ListBox Width="110" Margin="0,270,10,0" HorizontalAlignment="Right" VerticalAlignment="Top">
-            <ListBoxItem Content="" IsSelected="True"/>
-            <ListBoxItem Content="Férfi"/>
-            <ListBoxItem Content="Női"/>
-            <ListBoxItem Content="Uniszex"/>
-        </ListBox>
-        <TextBox x:Name="firstLetter" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="110" Height="25" Margin="0,30,10,0" Grid.Row="0" KeyDown="TextBox_KeyDown" MaxLength="1"></TextBox>
-        <TextBox x:Name="group" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="110" Height="25" Margin="0,70,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown"/>
-        <TextBox x:Name="search" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="110" Height="25" Margin="0,110,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown"/>
-        <TextBox x:Name="searchIn" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="110" Height="25" Margin="0,150,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown"/>
-        <TextBox x:Name="limit" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="110" Height="25" Margin="0,190,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown"/>
-        <TextBox x:Name="fields" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="110" Height="25" Margin="0,230,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown"/>
-
-        <ListBox x:Name="list" Margin="10" Grid.Column="1"></ListBox>
+        
+        <Label HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="10,30,10,0" Grid.Column="0">Kezdőbetű</Label>
+        <TextBox x:Name="firstLetter" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,30,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown" MaxLength="1"></TextBox>
+        <Label HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="10,70,10,0" Grid.Column="0">Eredet-scoport</Label>
+        <TextBox x:Name="group" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,70,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown"/>
+        <Label HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="10,110,10,0" Grid.Column="0">Szűrőszöveg</Label>
+        <TextBox x:Name="search" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,110,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown"/>
+        <Label HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="10,150,10,0" Grid.Column="0">Hol keresse</Label>
+        <TextBox x:Name="searchIn" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,150,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown"/>
+        <Label HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="10,190,10,0" Grid.Column="0">Oldal mérete</Label>
+        <TextBox x:Name="limit" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,190,10,0" Grid.Column="0" KeyDown="TextBox_KeyDown"/>
+        <Label HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="10,230,10,0" Grid.Column="0">Nem</Label>
+        <ComboBox Width="120" Margin="0,230,10,0" HorizontalAlignment="Right" VerticalAlignment="Top">
+            <ComboBoxItem Content="" IsSelected="True"/>
+            <ComboBoxItem Content="Férfi"/>
+            <ComboBoxItem Content="Női"/>
+            <ComboBoxItem Content="Uniszex"/>
+        </ComboBox>
+        <Label HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="10,270,10,0" Grid.Column="0">Anyakönyvezhető</Label>
+        <ComboBox Width="120" Margin="0,270,10,0" HorizontalAlignment="Right" VerticalAlignment="Top">
+            <ComboBoxItem Content="" IsSelected="True"/>
+            <ComboBoxItem Content="Igen"/>
+            <ComboBoxItem Content="Nem"/>
+        </ComboBox>
+        <Label HorizontalAlignment="Left" VerticalAlignment="Bottom" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Width="120" Height="25" Margin="10,0,0,100" Grid.Column="0">Mezők:</Label>
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Bottom" Width="230" Height="80" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <CheckBox x:Name="check_sex" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0">Nem</CheckBox>
+            <CheckBox x:Name="check_description" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0">Leírás</CheckBox>
+            <CheckBox x:Name="check_descriptioneng" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0">Leírás (angol)</CheckBox>
+            <CheckBox x:Name="check_phonetic" VerticalAlignment="Center" Grid.Row="3" Grid.Column="0">Fonetikus alak</CheckBox>
+            <CheckBox x:Name="check_certificate" VerticalAlignment="Center" Grid.Row="0" Grid.Column="1">Anyakönyvezhető</CheckBox>
+            <CheckBox x:Name="check_group" VerticalAlignment="Center" Grid.Row="1" Grid.Column="1">Eredet-csoport</CheckBox>
+            <CheckBox x:Name="check_namedays" VerticalAlignment="Center" Grid.Row="2" Grid.Column="1">Névnapok</CheckBox>
+        </Grid>
+        <ListBox x:Name="list" Margin="10,10,10,40" Grid.Column="1"></ListBox>
         <TextBlock x:Name="responsetext" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10,40,10,10" TextWrapping="Wrap" Grid.Column="2"></TextBlock>
     </Grid>
 </Window>

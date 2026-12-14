@@ -16,7 +16,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Security.Policy;
 using RestSharp;
-using RestSharp.Serializers;
+using System.Text.Json.Serialization;
 
 namespace magyarnevek_apikliens
 {
@@ -79,5 +79,10 @@ namespace magyarnevek_apikliens
         {
 
         }
+    }
+
+    class Data
+    {
+
     }
 }
